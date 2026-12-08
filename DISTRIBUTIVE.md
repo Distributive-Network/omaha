@@ -33,7 +33,7 @@ Changing any of these orphans installed machines.
 | Item | File | Value |
 |---|---|---|
 | Update, ping, crash, recovery, usage, device management URLs | `omaha/base/const_addresses.h` | `https://dl.distributive.network/omaha/...` |
-| CUP response key | `omaha/net/cup_ecdsa_pubkey.2.h`, used for **both** the production and the test-key slot in `omaha/net/cup_ecdsa_request.cc` | Key id 2: Cloud KMS HSM key, project `dcp-update-service` |
+| CUP response key | `omaha/net/cup_ecdsa_pubkey.4.h`, used for **both** the production and the test-key slot in `omaha/net/cup_ecdsa_request.cc` | Key id 4: P-256, held by the update service and an offline backup |
 | Installer signature check | `omaha/main.scons`, bit `verify_payload_authenticode_signature` | On: downloaded installers must carry a valid Authenticode signature |
 | Trusted signer | `omaha/base/const_code_signing.h` | CN `Distributive Corp.`; public key SHA-256 `4133786dfbdb382481ac93aa6fe14222c3540167ca11edc72db30de497dd4f35` (Sectigo EV certificate, valid to 2028-07-27) |
 
