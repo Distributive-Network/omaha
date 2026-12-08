@@ -58,17 +58,17 @@ const TCHAR* const kGoopdateServer = _T("tools.") COMPANY_DOMAIN;
 // The channel for update checks is secured by using CUP to sign the messages.
 // It does not depend solely on https security in any case.
 const TCHAR* const kUrlUpdateCheck =
-    _T("https://update.") COMPANY_DOMAIN _T("/service/update2");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/service/update2");
 
 // Pings.
 const TCHAR* const kUrlPing =
-    _T("https://update.") COMPANY_DOMAIN _T("/service/update2");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/service/update2");
 
 // The urls below never fall back to http.
 //
 // Crash reports.
 const TCHAR* const kUrlCrashReport =
-    _T("https://update.") COMPANY_DOMAIN _T("/service/crash_report");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/service/crash_report");
 
 // More information url.
 // Must allow query parameters to be appended to it.
@@ -77,21 +77,21 @@ const TCHAR* const kUrlMoreInfo =
 
 // Code Red check url.
 const TCHAR* const kUrlCodeRedCheck =
-    _T("https://update.") COMPANY_DOMAIN _T("/service/check2?crx3=true");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/service/check2?crx3=true");
 
 // Usage stats url.
 const TCHAR* const kUrlUsageStatsReport =
-    _T("https://update.") COMPANY_DOMAIN _T("/tbproxy/usagestats");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/tbproxy/usagestats");
 
 // App logo.
 const TCHAR* const kUrlAppLogo =
-    _T("https://dl.") COMPANY_DOMAIN _T("/update2/installers/icons/");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/update2/installers/icons/");
 
 #if defined(HAS_DEVICE_MANAGEMENT)
 
 // Device Management API url.
 const TCHAR* const kUrlDeviceManagement =
-    _T("https://update.") COMPANY_DOMAIN _T("/devicemanagement/data/api");
+    _T("https://dl.") COMPANY_DOMAIN _T("/omaha/devicemanagement/data/api");
 
 #endif  // defined(HAS_DEVICE_MANAGEMENT)
 

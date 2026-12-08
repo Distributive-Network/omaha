@@ -10,7 +10,8 @@ to and the operational documentation are in
 |---|---|
 | `dcp/0.2.0` (tag) | The fork as shipped up to dcp-native 8.0.x: branched from Google in 2021, trusts Omaha Consulting's response key, test-signed |
 | `dcp/upstream-sync` | `dcp/0.2.0` merged with Google's final Omaha 3 (`google/omaha` main, archived) |
-| `dcp/distributive-keys` | `dcp/upstream-sync` plus the Distributive trust settings below; this is what omaha-build builds |
+| `dcp/distributive-keys` | `dcp/upstream-sync` plus the Distributive trust settings below, for the Cloud Run service of November 2026 (never shipped) |
+| `dcp/self-hosted-server` | `dcp/distributive-keys` moved to the self-hosted server at `dl.distributive.network`; this is what omaha-build builds |
 
 ## Differences from Google's Omaha
 
@@ -31,7 +32,7 @@ Changing any of these orphans installed machines.
 
 | Item | File | Value |
 |---|---|---|
-| Update, ping, crash, recovery, usage, device management URLs | `omaha/base/const_addresses.h` | `https://update.distributive.network/...` |
+| Update, ping, crash, recovery, usage, device management URLs | `omaha/base/const_addresses.h` | `https://dl.distributive.network/omaha/...` |
 | CUP response key | `omaha/net/cup_ecdsa_pubkey.2.h`, used for **both** the production and the test-key slot in `omaha/net/cup_ecdsa_request.cc` | Key id 2: Cloud KMS HSM key, project `dcp-update-service` |
 | Installer signature check | `omaha/main.scons`, bit `verify_payload_authenticode_signature` | On: downloaded installers must carry a valid Authenticode signature |
 | Trusted signer | `omaha/base/const_code_signing.h` | CN `Distributive Corp.`; public key SHA-256 `4133786dfbdb382481ac93aa6fe14222c3540167ca11edc72db30de497dd4f35` (Sectigo EV certificate, valid to 2028-07-27) |
@@ -42,7 +43,7 @@ The same pin is checked by the publishing tool (update-service `trust/pins.json`
 
 | Change | Why |
 |---|---|
-| `omaha/VERSION` 1.3.101.0 | Higher than the installed 1.3.99.0 so installed updaters replace themselves; build numbers must be odd |
+| `omaha/VERSION` 1.3.103.0 | Higher than the installed 1.3.99.0 and 1.3.101.0 so installed updaters replace themselves; build numbers must be odd |
 | `third_party/libzip` at v1.9.2 | Google's final code expects 1.9.2 but left the submodule at 1.7.3 |
 | `omaha/site_scons/site_tools/code_signing.py`: `OMAHA_SIGN_ARGS` | Release builds sign with exactly the given signtool arguments (SHA-256, eToken) and verify every signature; the stock signer used SHA-1 and a Google certificate thumbprint |
 | `omaha/main.scons`: `GODEBUG=x509negativeserial=1` for SCons commands | The certificate tagging tool (Go 1.23+) rejects Omaha's test certificate otherwise |
